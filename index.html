@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | ココア案内所</title>
+<meta name="description" content="PythonやSwiftを使った小さなWebツールやモバイルアプリのポートフォリオ。案内役はココア。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue-950:#04102e; --blue-900:#0a1e4a; --blue-800:#0d2b66; --blue-700:#123a8a;
+  --blue-400:#4da3ff; --blue-200:#a9ccff; --ink:#eaf2ff; --paper:#f4f8ff;
+  --yellow:#ffd94d; --pink:#f2a7bb; --shadow:#02081c;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;
+  background:
+    radial-gradient(var(--blue-700) 1.5px, transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(180deg,var(--blue-900),var(--blue-950) 70%);
+  padding-bottom:120px;}
+h1,h2,h3,.dot{font-family:"DotGothic16",sans-serif;letter-spacing:.04em;}
+a{color:inherit;}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px;}
+/* ===== Hero ===== */
+.hero{padding:44px 0 10px;text-align:center;}
+.hero .kicker{display:inline-block;background:var(--yellow);color:var(--blue-950);
+  font-family:"DotGothic16",sans-serif;padding:4px 14px;border:3px solid var(--shadow);
+  box-shadow:4px 4px 0 var(--shadow);font-size:.95rem;}
+.hero h1{font-size:clamp(2.6rem,8vw,4.2rem);margin:18px 0 6px;color:#fff;
+  text-shadow:4px 4px 0 var(--blue-700), 8px 8px 0 var(--shadow);}
+.hero .sub{color:var(--blue-200);margin:0 0 26px;}
+.guide{display:flex;gap:18px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.guide img{width:168px;image-rendering:auto;filter:drop-shadow(6px 6px 0 rgba(2,8,28,.55));}
+.bubble{position:relative;background:var(--paper);color:var(--blue-950);text-align:left;
+  border:3px solid var(--shadow);box-shadow:6px 6px 0 var(--shadow);
+  padding:14px 16px;max-width:420px;line-height:1.7;font-size:.98rem;margin-bottom:34px;}
+.bubble b{color:var(--blue-700);}
+.bubble:after{content:"";position:absolute;left:-15px;bottom:26px;border:8px solid transparent;border-right-color:var(--shadow);border-left:0;}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:26px 0 6px;}
+.stat{background:var(--blue-800);border:3px solid var(--shadow);box-shadow:5px 5px 0 var(--shadow);
+  padding:10px 18px;min-width:128px;}
+.stat .num{font-family:"DotGothic16",sans-serif;font-size:1.7rem;color:var(--yellow);display:block;}
+.stat .lbl{font-size:.8rem;color:var(--blue-200);}
+/* ===== Nav ===== */
+.topnav{position:sticky;top:0;z-index:20;background:var(--blue-950);border-block:3px solid var(--shadow);}
+.topnav .wrap{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;}
+.topnav a{font-family:"DotGothic16",sans-serif;text-decoration:none;padding:7px 16px;
+  border:3px solid transparent;color:var(--blue-200);}
+.topnav a:hover{border-color:var(--shadow);background:var(--blue-700);color:#fff;box-shadow:3px 3px 0 var(--shadow);}
+/* ===== Sections ===== */
+section{margin-top:52px;}
+.sec-head{display:flex;align-items:center;gap:14px;}
+.sec-head h2{font-size:1.9rem;margin:0;color:#fff;text-shadow:3px 3px 0 var(--shadow);}
+.sec-head .tag{font-family:"DotGothic16",sans-serif;background:var(--blue-400);color:var(--blue-950);
+  border:3px solid var(--shadow);box-shadow:3px 3px 0 var(--shadow);padding:2px 10px;font-size:.85rem;}
+.guide-line{display:flex;gap:12px;align-items:flex-start;margin:16px 0 20px;}
+.guide-line img{width:52px;flex:none;filter:drop-shadow(3px 3px 0 rgba(2,8,28,.5));}
+.guide-line p{background:var(--paper);color:var(--blue-950);margin:6px 0 0;padding:9px 13px;
+  border:3px solid var(--shadow);box-shadow:4px 4px 0 var(--shadow);line-height:1.65;font-size:.95rem;position:relative;}
+.guide-line p:after{content:"";position:absolute;left:-14px;top:16px;border:7px solid transparent;border-right-color:var(--shadow);border-left:0;}
+.card{background:var(--blue-800);border:3px solid var(--shadow);box-shadow:6px 6px 0 var(--shadow);padding:20px;}
+.card p{line-height:1.85;margin:0;}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;}
+.work-card{display:flex;flex-direction:column;gap:10px;}
+.work-card h3{margin:0;font-size:1.25rem;color:#fff;}
+.work-card .work-desc{color:var(--blue-200);font-size:.94rem;flex:1;}
+.work-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.stack{font-family:"DotGothic16",sans-serif;font-size:.82rem;color:var(--yellow);}
+.work-icon{width:64px;height:64px;border:3px solid var(--shadow);}
+.pill-btn{display:inline-block;font-family:"DotGothic16",sans-serif;text-decoration:none;
+  background:var(--yellow);color:var(--blue-950);padding:8px 18px;border:3px solid var(--shadow);
+  box-shadow:3px 3px 0 var(--shadow);}
+.pill-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow);}
+.pill-btn.gray{background:var(--blue-200);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
+.skill-card h3{margin:0 0 10px;font-size:1.2rem;color:#fff;}
+.skill-card ul{margin:0;padding-left:2px;list-style:none;line-height:2;color:var(--blue-200);}
+.skill-card li:before{content:"■ ";color:var(--yellow);font-size:.7rem;vertical-align:2px;}
+.contact-actions{display:flex;gap:14px;flex-wrap:wrap;}
+footer{text-align:center;color:var(--blue-200);margin:56px 0 10px;font-family:"DotGothic16",sans-serif;}
+/* ===== Walking Cocoa (cocoweb風) ===== */
+#mascot{position:fixed;bottom:8px;left:32px;width:86px;z-index:50;cursor:pointer;user-select:none;-webkit-user-select:none;}
+#mascotInner{transition:transform .18s;}
+#mascot.facing-left #mascotInner{transform:scaleX(-1);}
+#mascot img{display:block;width:100%;pointer-events:none;filter:drop-shadow(3px 4px 3px rgba(2,8,28,.5));}
+#mascot.walking #mascotBody{animation:bob .34s infinite alternate ease-in-out;transform-origin:50% 100%;}
+@keyframes bob{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-6px) rotate(1.6deg)}}
+#mascotBubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);
+  width:max-content;max-width:210px;background:var(--paper);color:var(--blue-950);
+  border:3px solid var(--shadow);box-shadow:4px 4px 0 var(--shadow);padding:8px 11px;
+  font-size:.85rem;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+#mascotBubble.show{opacity:1;}
+#backToTop{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;cursor:pointer;
+  font-family:"DotGothic16",sans-serif;font-size:1.2rem;background:var(--yellow);color:var(--blue-950);
+  border:3px solid var(--shadow);box-shadow:4px 4px 0 var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;}
+#backToTop.show{opacity:1;pointer-events:auto;}
+@media (max-width:560px){ .guide img{width:128px;} .bubble{margin-bottom:8px;} #mascot{width:68px;} }
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <span class="kicker">■ ポートフォリオ ■</span>
+  <h1>Portfolio</h1>
+  <p class="sub">ちいさなツールとアプリの、ブロック造りの案内所</p>
+  <div class="guide">
+    <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="案内役のココア">
+    <div class="bubble">
+      ようこそ！ 案内役の<b>ココア</b>です。<br>
+      ここは、PythonやSwiftで作った小さなWebツールとモバイルアプリを集めたポートフォリオ。
+      下へ進むと、作品・スキル・連絡先の順に案内するね。
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="num">6</span><span class="lbl">Works／作品</span></div>
+    <div class="stat"><span class="num">4</span><span class="lbl">Skills／分野</span></div>
+    <div class="stat"><span class="num">2</span><span class="lbl">言語／Python・Swift</span></div>
+  </div>
+</header>
+
+<nav class="topnav"><div class="wrap">
+  <a href="#about">About</a><a href="#works">Works</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head"><h2>About</h2><span class="tag">STAGE 1</span></div>
+    <div class="guide-line">
+      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="">
+      <p>まずは自己紹介から。作っている人のことを、短くまとめてあるよ。</p>
+    </div>
+    <div class="card">
+      <p>大学で情報分野を学びながら、PythonやSwiftを使った小さなWebツールやモバイルアプリを制作しています。
+      アイデアを形にするプロセスが好きで、シンプルで使いやすいツールを作ることを目指しています。</p>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="sec-head"><h2>Works</h2><span class="tag">STAGE 2</span></div>
+    <div class="guide-line">
+      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="">
+      <p>作品は6件。Webアプリ、iOSアプリ、ゲームまで、実際に公開されているものばかりだよ。</p>
+    </div>
+    <div class="works-grid">
+      <article class="card work-card">
+        <h3>GitHub Profile</h3>
+        <p class="work-desc">制作物や学習ログをまとめています。</p>
+        <div class="work-meta"><span class="stack"></span>
+          <a class="pill-btn" href="https://github.com/Arbeit2025" target="_blank" rel="noopener noreferrer">Open</a></div>
+      </article>
+      <article class="card work-card">
+        <h3>studylog</h3>
+        <p class="work-desc">Flaskで開発した学習記録Webアプリ。時間や集中度などを記録し、学習の支援を目的として制作しています。</p>
+        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+          <a class="pill-btn" href="https://studylog1.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+      </article>
+      <article class="card work-card">
+        <h3>zhtranslate</h3>
+        <p class="work-desc">日本語と中国語の文章を翻訳できる、iOS向けの翻訳アプリです。</p>
+        <div class="work-meta"><span class="stack">Swift / SwiftUI</span>
+          <a class="pill-btn" href="https://apps.apple.com/jp/app/id6845867077" target="_blank" rel="noopener noreferrer">Store page</a></div>
+        <img class="work-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/05/a0/da05a078-3c04-1445-9cad-3f883db6f771/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="zhtranslate のアプリアイコン" loading="lazy">
+      </article>
+      <article class="card work-card">
+        <h3>Coco's Letter</h3>
+        <p class="work-desc">Flaskで開発したシンプルなメモWebアプリ。メモの作成・編集・削除などのCRUD機能を実装し、日常的に使える小さなツールとして開発しています。</p>
+        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+          <a class="pill-btn" href="https://cocoletter2.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+      </article>
+      <article class="card work-card">
+        <h3>burgertycoon</h3>
+        <p class="work-desc">ハンバーガーショップ経営ゲーム。原価・人件費・家賃を管理して利益を出していく、iOS向けの経営シミュレーションゲームです。</p>
+        <div class="work-meta"><span class="stack">Swift</span>
+          <a class="pill-btn" href="https://apps.apple.com/jp/app/id6846038661" target="_blank" rel="noopener noreferrer">Store page</a></div>
+        <img class="work-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/ef/9a/daef9ad4-0a1e-382f-90da-2afe34914fde/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="burgertycoon のアプリアイコン" loading="lazy">
+      </article>
+      <article class="card work-card">
+        <h3>自作ミニゲーム集</h3>
+        <p class="work-desc">Flaskで開発した、自作ゲームだけを集めたミニゲームポータル。第1弾は候補を登録して回すルーレット抽選で、これから少しずつ増やしていきます。</p>
+        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+          <a class="pill-btn" href="https://minigame-b1qp.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><h2>Skills</h2><span class="tag">STAGE 3</span></div>
+    <div class="guide-line">
+      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="">
+      <p>使える技術は4分野。Webの表側・裏側から、iOSアプリまでだよ。</p>
+    </div>
+    <div class="skills-grid">
+      <article class="card skill-card"><h3>Frontend</h3><ul><li>HTML / CSS</li><li>JavaScript</li></ul></article>
+      <article class="card skill-card"><h3>Backend</h3><ul><li>Python</li><li>Flask</li><li>SQLite</li></ul></article>
+      <article class="card skill-card"><h3>Mobile</h3><ul><li>Swift</li><li>SwiftUI</li></ul></article>
+      <article class="card skill-card"><h3>Tools</h3><ul><li>Git</li><li>GitHub Actions</li><li>Render</li></ul></article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Contact</h2><span class="tag">STAGE 4</span></div>
+    <div class="guide-line">
+      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="">
+      <p>最後は連絡先。メール、GitHub、App Store、noteはこちらからどうぞ。</p>
+    </div>
+    <div class="card"><div class="contact-actions">
+      <a class="pill-btn" href="mailto:teru.jb@icloud.com">Mail</a>
+      <a class="pill-btn gray" href="https://github.com/Arbeit2025" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="pill-btn gray" href="https://apps.apple.com/jp/developer/teruki-jimbo/id6844778185" target="_blank" rel="noopener noreferrer">App store</a>
+      <a class="pill-btn gray" href="https://note.com/arbeit2025" target="_blank" rel="noopener noreferrer">note</a>
+    </div></div>
+  </section>
+
+</main>
+
+<footer>© 2026 Portfolio</footer>
+
+<div id="mascot" class="walking" role="button" aria-label="ココア" title="タップでひとこと">
+  <div id="mascotBubble"></div>
+  <div id="mascotInner"><div id="mascotBody">
+    <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="ココア">
+  </div></div>
+</div>
+
+<button id="backToTop" type="button" aria-label="トップへ戻る">↑</button>
+
+<script>
+(function(){
+  // back to top
+  var btn=document.getElementById('backToTop');
+  window.addEventListener('scroll',function(){
+    btn.classList.toggle('show',window.scrollY>400);
+  },{passive:true});
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  // walking cocoa (cocoweb風: 画面の下を歩き、タップで話す)
+  var lines=[
+    "わたしが案内役のココアだよ。",
+    "作品は Works に6件あるよ。",
+    "アプリは App Store でも公開中。",
+    "下まで見てくれてありがとう。",
+    "気になる作品があったら、ボタンから開いてみてね。",
+    "ブロック造りのサイト、どうかな？"
+  ];
+  var mascot=document.getElementById('mascot');
+  var bubble=document.getElementById('mascotBubble');
+  var last=-1, timer=null;
+  function say(t){
+    bubble.textContent=t; bubble.classList.add('show');
+    clearTimeout(timer); timer=setTimeout(function(){bubble.classList.remove('show');},3600);
+  }
+  function randomLine(){
+    var i; do{i=Math.floor(Math.random()*lines.length);}while(lines.length>1&&i===last);
+    last=i; return lines[i];
+  }
+  mascot.addEventListener('click',function(){ say(randomLine()); });
+  var x=32, dir=1, speed=42, lastTs=null;
+  function step(ts){
+    if(lastTs===null) lastTs=ts;
+    var dt=Math.min((ts-lastTs)/1000,.05); lastTs=ts;
+    x+=dir*speed*dt;
+    var maxX=window.innerWidth-mascot.clientWidth-8;
+    if(x>=maxX){x=maxX;dir=-1;}
+    if(x<=8){x=8;dir=1;}
+    mascot.style.left=x+"px";
+    mascot.classList.toggle('facing-left',dir<0);
+    requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  say("ようこそ！ ココアが案内するね。");
+})();
+</script>
+</body>
+</html>
