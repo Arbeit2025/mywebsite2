@@ -66,9 +66,11 @@ section{margin-top:52px;}
 .work-card{display:flex;flex-direction:column;gap:10px;}
 .work-card h3{margin:0;font-size:1.25rem;color:#fff;}
 .work-card .work-desc{color:var(--blue-200);font-size:.94rem;flex:1;}
-.work-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.work-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;}
+.work-meta-main{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;}
 .stack{font-family:"DotGothic16",sans-serif;font-size:.82rem;color:var(--yellow);}
-.work-icon{width:64px;height:64px;border:3px solid var(--shadow);}
+.stack:empty{display:none;}
+.work-icon{width:64px;height:64px;border:3px solid var(--shadow);flex:none;}
 .pill-btn{display:inline-block;font-family:"DotGothic16",sans-serif;text-decoration:none;
   background:var(--yellow);color:var(--blue-950);padding:8px 18px;border:3px solid var(--shadow);
   box-shadow:3px 3px 0 var(--shadow);}
@@ -179,40 +181,53 @@ section:hover .sec-head h2{animation:hop .4s steps(4);}
       <article class="card work-card">
         <h3>GitHub Profile</h3>
         <p class="work-desc">制作物や学習ログをまとめています。</p>
-        <div class="work-meta"><span class="stack"></span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack"></span>
           <a class="pill-btn" href="https://github.com/Arbeit2025" target="_blank" rel="noopener noreferrer">Open</a></div>
+        </div>
       </article>
       <article class="card work-card">
         <h3>studylog</h3>
         <p class="work-desc">Flaskで開発した学習記録Webアプリ。時間や集中度などを記録し、学習の支援を目的として制作しています。</p>
-        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack">Python / Flask / SQLite</span>
           <a class="pill-btn" href="https://studylog1.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+          <img class="work-icon" src="studylog-icon.svg" alt="studylog のアプリアイコン" loading="lazy">
+        </div>
       </article>
       <article class="card work-card">
         <h3>zhtranslate</h3>
         <p class="work-desc">日本語と中国語の文章を翻訳できる、iOS向けの翻訳アプリです。</p>
-        <div class="work-meta"><span class="stack">Swift / SwiftUI</span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack">Swift / SwiftUI</span>
           <a class="pill-btn" href="https://apps.apple.com/jp/app/id6845867077" target="_blank" rel="noopener noreferrer">Store page</a></div>
-        <img class="work-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/05/a0/da05a078-3c04-1445-9cad-3f883db6f771/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="zhtranslate のアプリアイコン" loading="lazy">
+          <img class="work-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/05/a0/da05a078-3c04-1445-9cad-3f883db6f771/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="zhtranslate のアプリアイコン" loading="lazy">
+        </div>
       </article>
       <article class="card work-card">
         <h3>Coco's Letter</h3>
         <p class="work-desc">Flaskで開発したシンプルなメモWebアプリ。メモの作成・編集・削除などのCRUD機能を実装し、日常的に使える小さなツールとして開発しています。</p>
-        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack">Python / Flask / SQLite</span>
           <a class="pill-btn" href="https://cocoletter2.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+        </div>
       </article>
       <article class="card work-card">
         <h3>hackmap</h3>
         <p class="work-desc">公開フィードで観測された攻撃元IPを国別に集計し、世界地図へほぼリアルタイムに表示する、iOS向けのサイバー攻撃可視化アプリです。</p>
-        <div class="work-meta"><span class="stack">Swift</span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack">Swift</span>
           <a class="pill-btn" href="https://apps.apple.com/jp/app/id6849748110" target="_blank" rel="noopener noreferrer">Store page</a></div>
-        <img class="work-icon" src="https://raw.githubusercontent.com/Arbeit2025/hackmap_app/main/ios/HackmapApp/Assets.xcassets/AppIcon.appiconset/icon-1024.png" alt="hackmap のアプリアイコン" loading="lazy">
+          <img class="work-icon" src="https://raw.githubusercontent.com/Arbeit2025/hackmap_app/main/ios/HackmapApp/Assets.xcassets/AppIcon.appiconset/icon-1024.png" alt="hackmap のアプリアイコン" loading="lazy">
+        </div>
       </article>
       <article class="card work-card">
         <h3>自作ミニゲーム集</h3>
         <p class="work-desc">Flaskで開発した、自作ゲームだけを集めたミニゲームポータル。第1弾は候補を登録して回すルーレット抽選で、これから少しずつ増やしていきます。</p>
-        <div class="work-meta"><span class="stack">Python / Flask / SQLite</span>
+        <div class="work-meta">
+          <div class="work-meta-main"><span class="stack">Python / Flask / SQLite</span>
           <a class="pill-btn" href="https://minigame-b1qp.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
+        </div>
       </article>
     </div>
   </section>
