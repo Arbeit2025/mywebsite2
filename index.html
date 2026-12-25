@@ -118,19 +118,6 @@ section:hover .sec-head h2{animation:hop .4s steps(4);}
 .pill-btn{transition:transform .1s steps(2), box-shadow .1s steps(2);}
 .pill-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--shadow);}
 .topnav a{transition:background .12s steps(2);}
-
-/* ===== Cocoa Runner (mini game) ===== */
-.game-card{padding:16px;}
-.game-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
-.game-score{font-family:"DotGothic16",sans-serif;font-size:1.05rem;color:var(--blue-200);}
-.game-score b{color:var(--yellow);font-size:1.3rem;}
-.game-score .hi{margin-left:14px;}
-#runnerCanvas{display:block;width:100%;height:auto;background:linear-gradient(180deg,#0d2b66,#04102e 78%);
-  border:3px solid var(--shadow);box-shadow:inset 0 0 0 3px rgba(169,204,255,.18);
-  cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;}
-#runnerCanvas:focus-visible{box-shadow:0 0 0 3px var(--yellow),inset 0 0 0 3px rgba(169,204,255,.18);}
-.game-hint{color:var(--blue-200);font-size:.88rem;margin:10px 2px 0;line-height:1.6;}
-button.pill-btn{cursor:pointer;font-size:.95rem;}
 /* ===== BGM toggle ===== */
 #bgmBtn{position:fixed;right:16px;top:14px;z-index:60;font-family:"DotGothic16",sans-serif;
   background:var(--blue-800);color:var(--blue-200);border:3px solid var(--shadow);
@@ -167,7 +154,7 @@ button.pill-btn{cursor:pointer;font-size:.95rem;}
 </header>
 
 <nav class="topnav"><div class="wrap">
-  <a href="#about">About</a><a href="#works">Works</a><a href="#game">Game</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#works">Works</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
 </div></nav>
 
 <main class="wrap">
@@ -242,23 +229,6 @@ button.pill-btn{cursor:pointer;font-size:.95rem;}
           <a class="pill-btn" href="https://minigame-b1qp.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section id="game">
-    <div class="sec-head"><h2>Game</h2><span class="tag">BONUS STAGE</span></div>
-    <div class="guide-line">
-      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="">
-      <p>ちょっと休憩。ココアが走るから、ブロックをジャンプでよけてね。</p>
-    </div>
-    <div class="card game-card">
-      <div class="game-bar">
-        <div class="game-score">SCORE <b id="runnerScore">0</b><span class="hi">HI <b id="runnerHi">0</b></span></div>
-        <button class="pill-btn" id="runnerBtn" type="button">START</button>
-      </div>
-      <canvas id="runnerCanvas" width="900" height="260" tabindex="0" role="img"
-        aria-label="ココアがブロックをよけるランナーゲーム。クリック、タップ、またはスペースキーでジャンプします。"></canvas>
-      <p class="game-hint">クリック／タップでスタート＆ジャンプ。キーボードはゲーム画面を選んでからスペースキーか↑キー。だんだん速くなるよ。</p>
     </div>
   </section>
 
@@ -376,157 +346,6 @@ button.pill-btn{cursor:pointer;font-size:.95rem;}
     sq.style.width=s+'px'; sq.style.height=s+'px';
     document.body.appendChild(sq);
   }
-
-
-  // ===== Cocoa Runner (mini game) =====
-  (function(){
-    var canvas=document.getElementById('runnerCanvas');
-    if(!canvas||!canvas.getContext) return;
-    var ctx=canvas.getContext('2d');
-    var scoreEl=document.getElementById('runnerScore');
-    var hiEl=document.getElementById('runnerHi');
-    var btn=document.getElementById('runnerBtn');
-    var W=canvas.width, H=canvas.height, GROUND=H-42;
-    var img=new Image();
-    img.src='https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png';
-    var hi=0;
-    try{ hi=parseInt(localStorage.getItem('cocoaRunnerHi')||'0',10)||0; }catch(e){}
-    hiEl.textContent=hi;
-
-    var state='ready'; // ready | running | over
-    var player, obstacles, speed, score, spawnIn, groundOff, lastTs=null, visible=true, flash=0;
-
-    function reset(){
-      player={x:96,y:GROUND-62,w:48,h:62,vy:0,onGround:true};
-      obstacles=[]; speed=340; score=0; spawnIn=.9; groundOff=0; flash=0;
-      scoreEl.textContent='0';
-    }
-    function start(){
-      reset(); state='running'; btn.textContent='RESTART';
-      canvas.focus({preventScroll:true});
-    }
-    function jump(){
-      if(state!=='running'){ start(); return; }
-      if(player.onGround){ player.vy=-800; player.onGround=false; }
-    }
-    function spawn(){
-      var kind=Math.floor(Math.random()*3);
-      var o= kind===0 ? {w:30,h:44} : kind===1 ? {w:26,h:62} : {w:56,h:36};
-      o.x=W+20; o.y=GROUND-o.h; o.kind=kind;
-      obstacles.push(o);
-      // keep a jumpable gap even as speed rises
-      spawnIn=(300+Math.random()*340)/speed;
-    }
-    function gameOver(){
-      state='over'; btn.textContent='RETRY';
-      var final=Math.floor(score);
-      if(final>hi){
-        hi=final; hiEl.textContent=hi;
-        try{ localStorage.setItem('cocoaRunnerHi',String(hi)); }catch(e){}
-      }
-    }
-    function update(dt){
-      if(state!=='running') return;
-      speed=Math.min(720,speed+9*dt);
-      var prev=Math.floor(score);
-      score+=speed*dt/42;
-      if(Math.floor(score/100)>Math.floor(prev/100)) flash=.45;
-      if(flash>0) flash-=dt;
-      scoreEl.textContent=Math.floor(score);
-      groundOff=(groundOff+speed*dt)%48;
-      player.vy+=2400*dt;
-      player.y+=player.vy*dt;
-      if(player.y>=GROUND-player.h){
-        player.y=GROUND-player.h; player.vy=0; player.onGround=true;
-      }
-      spawnIn-=dt;
-      if(spawnIn<=0) spawn();
-      for(var i=obstacles.length-1;i>=0;i--){
-        var o=obstacles[i];
-        o.x-=speed*dt;
-        if(o.x+o.w<-30){ obstacles.splice(i,1); continue; }
-        // forgiving hitbox so near-misses feel fair
-        if(player.x+10<o.x+o.w-4 && player.x+player.w-10>o.x+4 &&
-           player.y+8<o.y+o.h && player.y+player.h-4>o.y+4){
-          gameOver(); return;
-        }
-      }
-    }
-    function block(x,y,w,h,color){
-      ctx.fillStyle='#02081c'; ctx.fillRect(x+4,y+4,w,h);
-      ctx.fillStyle=color; ctx.fillRect(x,y,w,h);
-      ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fillRect(x,y,w,5); ctx.fillRect(x,y,5,h);
-      ctx.fillStyle='#02081c';
-      ctx.fillRect(x+w/2-9,y+13,6,6); ctx.fillRect(x+w/2+4,y+13,6,6);
-    }
-    function draw(ts){
-      ctx.clearRect(0,0,W,H);
-      // stars / dots
-      ctx.fillStyle='rgba(169,204,255,.55)';
-      for(var i=0;i<28;i++){
-        var sx=((i*173-(state==='running'?groundOff*2:0))%W+W)%W;
-        ctx.fillRect(sx,18+(i*37)%110,i%5===0?5:3,i%5===0?5:3);
-      }
-      // moon
-      ctx.fillStyle='#ffd94d'; ctx.fillRect(W-92,26,34,34);
-      ctx.fillStyle='#0d2b66'; ctx.fillRect(W-78,20,30,34);
-      // ground
-      ctx.fillStyle='#a9ccff'; ctx.fillRect(0,GROUND,W,4);
-      ctx.fillStyle='rgba(169,204,255,.5)';
-      for(var gx=-groundOff;gx<W;gx+=48) ctx.fillRect(gx,GROUND+14,24,4);
-      // obstacles
-      obstacles.forEach(function(o){
-        if(o.kind===2){ block(o.x,o.y,o.w/2,o.h,'#f2a7bb'); block(o.x+o.w/2,o.y,o.w/2,o.h,'#f2a7bb'); }
-        else block(o.x,o.y,o.w,o.h,o.kind===1?'#4da3ff':'#ffd94d');
-      });
-      // player shadow
-      var air=Math.max(0,(GROUND-player.h-player.y))/130;
-      ctx.fillStyle='rgba(2,8,28,.55)';
-      ctx.beginPath();
-      ctx.ellipse(player.x+player.w/2,GROUND+9,26*(1-air*.45),6*(1-air*.4),0,0,Math.PI*2);
-      ctx.fill();
-      // player (Cocoa), with a little run bob
-      var bob=(state==='running'&&player.onGround)?Math.abs(Math.sin(ts/70))*4:0;
-      if(img.complete&&img.naturalWidth){
-        var ph=player.h, pw=Math.min(58,ph*img.naturalWidth/img.naturalHeight);
-        ctx.drawImage(img,player.x+(player.w-pw)/2,player.y-bob,pw,ph);
-      }else{
-        block(player.x,player.y-bob,player.w,player.h,'#f2a7bb');
-      }
-      // score flash + overlays
-      ctx.textAlign='center';
-      if(flash>0&&state==='running'){
-        ctx.fillStyle='#ffd94d'; ctx.font='28px DotGothic16,sans-serif';
-        ctx.fillText(Math.floor(score/100)*100+'!',W/2,58);
-      }
-      if(state!=='running'){
-        ctx.fillStyle='rgba(4,16,46,.62)'; ctx.fillRect(0,0,W,H);
-        ctx.fillStyle='#fff'; ctx.font='40px DotGothic16,sans-serif';
-        ctx.fillText(state==='over'?'GAME OVER':'COCOA RUNNER',W/2,H/2-14);
-        ctx.fillStyle='#ffd94d'; ctx.font='21px DotGothic16,sans-serif';
-        ctx.fillText(state==='over'
-          ? 'SCORE '+Math.floor(score)+'　クリックでリトライ'
-          : 'クリック／タップでスタート',W/2,H/2+30);
-      }
-    }
-    function frame(ts){
-      if(lastTs===null) lastTs=ts;
-      var dt=Math.min((ts-lastTs)/1000,.05); lastTs=ts;
-      if(visible&&!document.hidden){ update(dt); draw(ts); }
-      requestAnimationFrame(frame);
-    }
-    reset(); draw(0);
-    requestAnimationFrame(frame);
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(es){ visible=es[0].isIntersecting; lastTs=null; })
-        .observe(canvas);
-    }
-    canvas.addEventListener('pointerdown',function(e){ e.preventDefault(); jump(); });
-    btn.addEventListener('click',function(){ start(); });
-    canvas.addEventListener('keydown',function(e){
-      if(e.code==='Space'||e.code==='ArrowUp'){ e.preventDefault(); if(!e.repeat) jump(); }
-    });
-  })();
 
   // ===== Famicom-style BGM (Web Audio, generated chiptune loop) =====
   var bgmBtn=document.getElementById('bgmBtn');
